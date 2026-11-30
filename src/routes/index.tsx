@@ -6,6 +6,8 @@ import nutraFoto from "@/assets/nutrahelp-foto.png.asset.json";
 import pataFoto from "@/assets/patahelp-foto.png.asset.json";
 import bocaFoto from "@/assets/bocahelp-foto.png.asset.json";
 import bocaBanner from "@/assets/bocahelp-destaque-home.jpeg.asset.json";
+import bfBannerDesktop from "@/assets/black-friday-destaque-home-desktop.png.asset.json";
+import bfBannerMobile from "@/assets/black-friday-destaque-home-mobile.png.asset.json";
 import nutraThumb from "@/assets/nutrahelp-pote-thumb.png.asset.json";
 import pataThumb from "@/assets/patahelp-lata-thumb.png.asset.json";
 import bocaThumb from "@/assets/bocahelp-cutout.png.asset.json";
@@ -47,6 +49,18 @@ const products: Product[] = [
   { id: "bocahelp", name: "BocaHelp", headline: "Boca cheirosa, dentes limpinhos e zero esforço.", text: "Reduz o mau hálito e o tártaro sem precisar escovar os dentes.", bullets: ["Acaba com o cheiro na boca", "Ajuda a controlar o tártaro", "Combate bactérias bucais", "É só colocar na água"], price: 49.9, image: bocaFoto.url, tone: "bg-secondary text-secondary-foreground", banner: bocaBanner.url, logo: bocaWordmark.url },
   { id: "patahelp", name: "PataHelp", headline: "Patinhas macias, focinho protegido.", text: "Hidrata, acalma e protege patas, focinho e pele com ingredientes naturais.", bullets: ["Reduz lambeduras", "Trata ressecamento e rachaduras", "Alivia irritações", "Cria barreira protetora"], price: 29.9, image: pataFoto.url, tone: "bg-gift text-gift-foreground", page: "/pata", logo: pataWordmark.url },
 ];
+
+// Banner da Black Friday abre o carrossel: arte própria para celular e computador, exibida inteira (sem recorte).
+const heroBanner = {
+  id: "black-friday",
+  name: "Black Friday",
+  alt: "Black Friday PetHelp: começou a Black de verdade, até 67% de desconto. Garanta seu kit",
+  desktop: bfBannerDesktop.url,
+  mobile: bfBannerMobile.url,
+};
+
+type HeroSlide = { kind: "banner" } | { kind: "product"; product: Product };
+const heroSlides: HeroSlide[] = [{ kind: "banner" }, ...products.map((product) => ({ kind: "product" as const, product }))];
 
 // Ordem dos cards em "Campeões de venda": BocaHelp à esquerda, NutraHelp no meio, PataHelp à direita.
 const CARDS_ORDER = ["bocahelp", "nutrahelp", "patahelp"];
@@ -94,33 +108,40 @@ function HeroCarousel() {
   const touch = useRef<number | null>(null);
   const hover = useRef(false);
   useEffect(() => {
-    const t = setInterval(() => { if (!hover.current && !document.hidden) setI((v) => (v + 1) % products.length); }, 8000);
+    const t = setInterval(() => { if (!hover.current && !document.hidden) setI((v) => (v + 1) % heroSlides.length); }, 8000);
     return () => clearInterval(t);
   }, []);
-  const go = (d: number) => setI((v) => (v + d + products.length) % products.length);
+  const go = (d: number) => setI((v) => (v + d + heroSlides.length) % heroSlides.length);
   return (
     <section aria-label="Produtos em destaque" className="relative overflow-clip touch-pan-y" onMouseEnter={() => (hover.current = true)} onMouseLeave={() => (hover.current = false)}
       onTouchStart={(e) => (touch.current = e.touches[0]!.clientX)} onTouchEnd={(e) => { if (touch.current === null) return; const dx = e.changedTouches[0]!.clientX - touch.current; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); touch.current = null; }}>
       <div className="flex transition-transform duration-700 ease-out" style={{ transform: `translateX(-${i * 100}%)` }}>
-        {products.map((p) => (
-          <div key={p.id} className={`flex w-full shrink-0 items-center justify-center ${p.banner ? "" : p.tone}`} style={p.banner ? { backgroundColor: BANNER_TEAL } : undefined}>
-            {p.banner ? (
+        {heroSlides.map((s) => (
+          <div key={s.kind === "banner" ? heroBanner.id : s.product.id}
+            className={`flex w-full shrink-0 items-center justify-center ${s.kind === "banner" ? "bg-black" : s.product.banner ? "" : s.product.tone}`}
+            style={s.kind === "product" && s.product.banner ? { backgroundColor: BANNER_TEAL } : undefined}>
+            {s.kind === "banner" ? (
+              <Link to="/black-friday" aria-label="Ver ofertas da Black Friday" className="block w-full">
+                <img src={heroBanner.mobile} alt={heroBanner.alt} className="block aspect-[1080/1495] w-full object-cover md:hidden" loading="eager" />
+                <img src={heroBanner.desktop} alt="" aria-hidden="true" className="hidden aspect-[1920/976] w-full object-cover md:block" loading="eager" />
+              </Link>
+            ) : s.product.banner ? (
               <Link to="/black-friday" aria-label="Ver BocaHelp" className="block w-full">
-                <img src={p.banner} alt="BocaHelp: boca cheirosa, dentes limpinhos e zero esforço" className="block aspect-[900/762] w-full object-cover object-left md:hidden" loading="lazy" />
-                <img src={p.banner} alt="" aria-hidden="true" className="hidden max-h-[760px] w-full object-cover md:block" loading="lazy" />
+                <img src={s.product.banner} alt="BocaHelp: boca cheirosa, dentes limpinhos e zero esforço" className="block aspect-[900/762] w-full object-cover object-left md:hidden" loading="lazy" />
+                <img src={s.product.banner} alt="" aria-hidden="true" className="hidden max-h-[760px] w-full object-cover md:block" loading="lazy" />
               </Link>
             ) : (
               <div className="container-x grid w-full items-center gap-8 py-10 md:grid-cols-[1.1fr_1fr_0.9fr] md:py-16">
                 <div>
-                  <p className="font-display text-5xl md:text-7xl">{p.name}</p>
-                  <h1 className="mt-4 max-w-md font-display text-2xl leading-snug md:text-3xl">{p.headline}</h1>
-                  {p.page
-                    ? <Link to={p.page} className="mt-7 inline-block rounded-full bg-ink px-8 py-4 font-bold uppercase text-background hover:opacity-90">Ajude seu pet agora</Link>
+                  <p className="font-display text-5xl md:text-7xl">{s.product.name}</p>
+                  <h1 className="mt-4 max-w-md font-display text-2xl leading-snug md:text-3xl">{s.product.headline}</h1>
+                  {s.product.page
+                    ? <Link to={s.product.page} className="mt-7 inline-block rounded-full bg-ink px-8 py-4 font-bold uppercase text-background hover:opacity-90">Ajude seu pet agora</Link>
                     : <button onClick={() => goTo("campeoes")} className="mt-7 rounded-full bg-ink px-8 py-4 font-bold uppercase text-background hover:opacity-90">Ajude seu pet agora</button>}
                 </div>
-                <img src={p.image} alt={p.name} className="mx-auto max-h-[220px] w-auto object-contain md:max-h-[470px]" />
+                <img src={s.product.image} alt={s.product.name} className="mx-auto max-h-[220px] w-auto object-contain md:max-h-[470px]" />
                 <ul className="hidden space-y-4 md:block">
-                  {p.bullets.map((b) => <li key={b} className="flex items-center gap-3 font-bold"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-background/25"><Check className="h-4 w-4" /></span>{b}</li>)}
+                  {s.product.bullets.map((b) => <li key={b} className="flex items-center gap-3 font-bold"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-background/25"><Check className="h-4 w-4" /></span>{b}</li>)}
                 </ul>
               </div>
             )}
@@ -128,7 +149,7 @@ function HeroCarousel() {
         ))}
       </div>
       <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
-        {products.map((p, n) => <button key={p.id} aria-label={`Ver ${p.name}`} onClick={() => setI(n)} className={`h-2 rounded-full bg-ink transition-all ${n === i ? "w-8" : "w-2 opacity-40"}`} />)}
+        {heroSlides.map((s, n) => <button key={s.kind === "banner" ? heroBanner.id : s.product.id} aria-label={`Ver ${s.kind === "banner" ? "ofertas da Black Friday" : s.product.name}`} onClick={() => setI(n)} className={`h-2 rounded-full transition-all ${heroSlides[i]?.kind === "banner" ? "bg-background" : "bg-ink"} ${n === i ? "w-8" : "w-2 opacity-40"}`} />)}
       </div>
     </section>
   );
