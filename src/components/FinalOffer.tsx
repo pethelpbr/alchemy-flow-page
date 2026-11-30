@@ -10,11 +10,19 @@ import kit3Plain from "@/assets/kit-3-potes-v4.png.asset.json";
 import kit2Potes from "@/assets/kit-2-potes-v4.png.asset.json";
 import kitBf3Card from "@/assets/kit-bf-3-card.png.asset.json";
 import kitBf2Card from "@/assets/kit-bf-2-card.png.asset.json";
+import kitBfDuo1Card from "@/assets/bf-duo-kit-1-card.png.asset.json";
 
 /** Fotos usadas só nos cards da seção de oferta (modo unboxed), por id de kit. */
 const unboxedCardImages: Record<string, string> = {
   "bf-2": kitBf2Card.url,
   "bf-3": kitBf3Card.url,
+  // Só o kit de 1 pote da /black-friday-duo; os demais seguem usando variant.image.
+  "bf-duo-1": kitBfDuo1Card.url,
+};
+
+/** Escala por kit no modo unboxed. Sem ela, a foto larga da duo sai do card. */
+const unboxedCardScales: Record<string, number> = {
+  "bf-duo-1": 1.12,
 };
 
 export function FinalOffer({
@@ -97,7 +105,7 @@ export function FinalOffer({
                       loading="lazy"
                       className="mx-auto h-56 w-full object-contain sm:h-60"
                       // Normalize against the PataHelp tin, not the overall kit width.
-                      style={{ transform: `scale(${variant.units === 1 ? 1.34 : variant.units === 2 ? 1.26 : 1.24})` }}
+                      style={{ transform: `scale(${unboxedCardScales[variant.id] ?? (variant.units === 1 ? 1.34 : variant.units === 2 ? 1.26 : 1.24)})` }}
                     />
                   </div>
                 ) : bundleImages ? (
