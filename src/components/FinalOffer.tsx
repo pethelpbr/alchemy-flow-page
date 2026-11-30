@@ -22,7 +22,7 @@ const unboxedCardImages: Record<string, string> = {
 
 /** Escala por kit no modo unboxed. Sem ela, a foto larga da duo sai do card. */
 const unboxedCardScales: Record<string, number> = {
-  "bf-duo-1": 1.12,
+  "bf-duo-1": 0.85,
 };
 
 export function FinalOffer({
