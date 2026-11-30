@@ -12,6 +12,7 @@ import kitBf3Card from "@/assets/kit-bf-3-card.png.asset.json";
 import kitBf2Card from "@/assets/kit-bf-2-card.png.asset.json";
 import kitBfDuo1Card from "@/assets/bf-duo-kit-1-card.png.asset.json";
 import kitBfDuo2Card from "@/assets/bf-duo-kit-2-card.png.asset.json";
+import kitBfDuo3Card from "@/assets/bf-duo-kit-3-card.png.asset.json";
 
 /** Fotos usadas só nos cards da seção de oferta (modo unboxed), por id de kit. */
 const unboxedCardImages: Record<string, string> = {
@@ -20,12 +21,14 @@ const unboxedCardImages: Record<string, string> = {
   // Só o kit de 1 pote da /black-friday-duo; os demais seguem usando variant.image.
   "bf-duo-1": kitBfDuo1Card.url,
   "bf-duo-2": kitBfDuo2Card.url,
+  "bf-duo-3": kitBfDuo3Card.url,
 };
 
 /** Escala por kit no modo unboxed. Sem ela, a foto larga da duo sai do card. */
 const unboxedCardScales: Record<string, number> = {
   "bf-duo-1": 0.65,
   "bf-duo-2": 0.65,
+  "bf-duo-3": 0.8,
 };
 
 export function FinalOffer({
