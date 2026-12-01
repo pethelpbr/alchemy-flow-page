@@ -140,6 +140,8 @@ const BF_KIT_NAMES: Record<string, string> = {
   "bf-duo-3": "Kit Black Friday 3 NutraHelps + 2 PataHelps",
   "pata-3": "PataHelp 3 potes (compre 2, leve 3)",
   "pata-1": "PataHelp 1 pote",
+  "boca-3": "BocaHelp 3 potes (compre 2, leve 3)",
+  "boca-1": "BocaHelp 1 pote",
 };
 
 /** Kit de rastreamento a partir da variante selecionada na página. */

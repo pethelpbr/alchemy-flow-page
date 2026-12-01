@@ -3,6 +3,7 @@ import {
   addonCatalog,
   addonsTotal,
   buildCheckoutUrl,
+  keepsCommercialOrder,
   variants,
   type Addon,
   type Variant,
@@ -19,7 +20,7 @@ export function useCart(
 ) {
   const [selected, setSelected] = useState<Variant>(() => {
     const first = list[0];
-    if (first?.id.startsWith("pata-")) return first;
+    if (first && keepsCommercialOrder(list)) return first;
     return list[2] ?? first!;
   });
   const [addonIds, setAddonIds] = useState<string[]>([]);

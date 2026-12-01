@@ -1,6 +1,6 @@
 import type React from "react";
 import { BuyButton } from "@/components/ui/BuyButton";
-import { brl, variantTotals, type Variant } from "@/lib/product";
+import { brl, isOwnKit, keepsCommercialOrder, variantTotals, type Variant } from "@/lib/product";
 import { cn } from "@/lib/utils";
 import { useOffer } from "@/lib/offer-context";
 import { goToCheckout, kitFromVariant } from "@/lib/tracking";
@@ -50,7 +50,7 @@ export function FinalOffer({
   unboxed?: boolean;
 }) {
   const { variants, bundleImages } = useOffer();
-  const orderedVariants = variants[0]?.id.startsWith("pata-")
+  const orderedVariants = keepsCommercialOrder(variants)
     ? [...variants]
     : [...variants].sort((a, b) => b.units - a.units);
 
@@ -107,7 +107,7 @@ export function FinalOffer({
                   <div>
                     <img
                       src={unboxedCardImages[variant.id] ?? variant.image ?? kit3PotesBrinde.url}
-                      alt={variant.id.startsWith("pata-") ? variant.label : `${variant.units} NutraHelp`}
+                      alt={isOwnKit(variant.id) ? variant.label : `${variant.units} NutraHelp`}
                       loading="lazy"
                       className="mx-auto h-56 w-full object-contain sm:h-60"
                       // Normalize against the PataHelp tin, not the overall kit width.
@@ -163,7 +163,7 @@ export function FinalOffer({
                   >
                     {hasFreeShipping ? "Frete grátis" : "Frete fixo"}
                   </span>
-                  {(variant.tag || (isBestChoice && !variant.id.startsWith("bf-") && !variant.id.startsWith("pata-"))) && (
+                  {(variant.tag || (isBestChoice && !variant.id.startsWith("bf-") && !isOwnKit(variant.id))) && (
                     <span className={cn(
                       "rounded-full px-3 py-1.5 text-xs font-bold uppercase",
                       variant.tag === "Brinde" ? "bg-shipping text-shipping-foreground" : "bg-gift text-gift-foreground",

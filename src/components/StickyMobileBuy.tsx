@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@/lib/utils";
-import { brl, variantTotals, type Variant } from "@/lib/product";
+import { brl, isOwnKit, variantTotals, type Variant } from "@/lib/product";
 import { BuyButton } from "@/components/ui/BuyButton";
 import productHero from "@/assets/product-hero.png.asset.json";
 import kitTwoPots from "@/assets/sticky-kit-2-potes.png.asset.json";
@@ -173,7 +173,7 @@ export function StickyMobileBuy({
                 loading="lazy"
                 className={cn(
                   "h-12 w-12 shrink-0 rounded-lg",
-                  selected.id.startsWith("pata-") ? "object-contain" : "object-cover",
+                  isOwnKit(selected.id) ? "object-contain" : "object-cover",
                 )}
               />
               <div className="min-w-0">

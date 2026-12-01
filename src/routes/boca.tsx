@@ -1,17 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
+
 import { HeroSection } from "@/components/HeroSection";
 import { LandingLayout } from "@/components/layout/LandingLayout";
 import { MobileKitGallery } from "@/components/MobileKitGallery";
 import { DesktopKitGallery } from "@/components/DesktopKitGallery";
-import { ProductVideoFeedback } from "@/components/ProductVideoFeedback";
 import { BenefitsSection } from "@/components/BenefitsSection";
 import { RoutineResultsSection } from "@/components/RoutineResultsSection";
 import { BeforeAfterSection } from "@/components/BeforeAfterSection";
 import { GuaranteeSection } from "@/components/GuaranteeSection";
+import { FinalOffer } from "@/components/FinalOffer";
 import { FAQAccordion } from "@/components/FAQAccordion";
-import { BocaContactPanel, BocaMobileContact } from "@/components/BocaContact";
-import { BocaSignsSection, BocaFormulaSection, BocaUsageSection, BocaFinalSection, bocaBenefits } from "@/components/BocaSections";
-import { scrollToOffer } from "@/lib/scroll-to-offer";
+import { useCart } from "@/lib/use-cart";
+import { kitFromVariant, trackViewContent } from "@/lib/tracking";
+import { bocaVariants } from "@/lib/product";
+import { OfferProvider, type Offer } from "@/lib/offer-context";
+import { BocaSignsSection, BocaFormulaSection, BocaUsageSection, bocaBenefits } from "@/components/BocaSections";
 import bocaFoto from "@/assets/bocahelp-foto.png.asset.json";
 import bocaFrasco from "@/assets/bocahelp-frasco.jpg.asset.json";
 import bocaPoster from "@/assets/produto-boca-v2-poster.jpg.asset.json";
@@ -38,6 +42,13 @@ export const Route = createFileRoute("/boca")({
   component: BocaPage,
 });
 
+// Mesma estrutura comercial da /pata: "3 potes" com frete grátis e "1 pote" com frete.
+const offer: Offer = {
+  variants: bocaVariants,
+  showAddons: false,
+  buyLabel: "Quero meu BocaHelp",
+};
+
 const shots = [
   { src: bocaFoto.url, alt: "BocaHelp, higiene bucal 3 em 1 para cães e gatos", ratio: 1 },
   { src: bocaFrasco.url, alt: "Frasco BocaHelp de 250 ml", ratio: 1 },
@@ -58,37 +69,63 @@ const faqs = [
 ];
 
 function BocaPage() {
+  const cart = useCart(bocaVariants, []);
+  const { selected, setSelected, checkout, addonIds, toggleAddon } = cart;
+
+  const viewed = useRef(false);
+  useEffect(() => {
+    if (viewed.current) return;
+    viewed.current = true;
+    trackViewContent(kitFromVariant(selected));
+  }, [selected]);
+
   return (
-    <LandingLayout mobileAction={<BocaMobileContact />}>
-      <HeroSection
-        title="BocaHelp — hálito fresco e dentes limpos, sem briga com a escova"
-        eyebrow="BocaHelp · higiene bucal 3 em 1 · cães e gatos"
-        intro="O cuidado com a boca pode ser simples. Dilua o BocaHelp na água do bebedouro para ajudar a reduzir o mau hálito e controlar a formação de tártaro todos os dias."
-        bullets={["Ajuda a reduzir o mau hálito", "Ajuda a controlar a formação de tártaro", "É só diluir na água"]}
-        gallery={<><MobileKitGallery shots={shots} /><DesktopKitGallery shots={shots} /></>}
-        purchaseContent={<><BocaContactPanel /><div id="avaliacoes" className="mt-6 scroll-mt-28 px-5 sm:px-7"><ProductVideoFeedback variant="boca" onBuy={scrollToOffer} /></div></>}
-      />
-      <BocaSignsSection />
-      <BenefitsSection content={bocaBenefits} />
-      <div id="produtos" className="scroll-mt-20"><BocaFormulaSection /></div>
-      <BocaUsageSection />
-      <RoutineResultsSection content={{
-        before: pandoraAntes.url, after: pandoraDepois.url,
-        beforeAlt: "Dentes da Pandora antes do BocaHelp", afterAlt: "Dentes da Pandora depois do BocaHelp",
-        timeline: [
-          { badge: "Uso diário", label: "O hábito começa", text: "A higiene bucal entra na rotina junto com a água fresca do bebedouro." },
-          { badge: "Com continuidade", label: "Observe o hálito", text: "Acompanhe o cheiro da boca e mantenha o uso conforme as orientações do rótulo." },
-          { badge: "Cada pet é diferente", label: "O tempo varia", text: "A condição inicial da boca e a regularidade do cuidado influenciam o resultado. Os casos abaixo mostram experiências individuais." },
-          { badge: "Manutenção", label: "Cuidado que continua", text: "Mantenha a higiene diária e as avaliações veterinárias. Dor ou sangramento não devem esperar." },
-        ],
-      }} />
-      <BeforeAfterSection onlyExtra resultStyle title="Veja os resultados" extraCases={[
-        { name: "Pandora", quote: "O tártaro diminuiu e os dentes clarearam.", before: pandoraAntes.url, after: pandoraDepois.url, fullImages: true, afterLabel: "30 DIAS", productPosition: "center", product: { name: "BocaHelp", image: bocaThumb.url }, productHeight: 68 },
-        { name: "Bob", quote: "A gengiva desinchou e os dentes ficaram brancos de novo.", before: bobAntes.url, after: bobDepois.url, fullImages: true, afterLabel: "90 DIAS", productPosition: "center", product: { name: "BocaHelp", image: bocaThumb.url }, productHeight: 68 },
-      ]} />
-      <GuaranteeSection productLabel="o BocaHelp" />
-      <BocaFinalSection />
-      <FAQAccordion items={faqs} className="pb-28 lg:pb-16" />
-    </LandingLayout>
+    <OfferProvider offer={offer}>
+      <LandingLayout cart={cart}>
+        <HeroSection
+          selected={selected}
+          onSelect={setSelected}
+          onBuy={checkout}
+          addonIds={addonIds}
+          onToggleAddon={toggleAddon}
+          title="BocaHelp — hálito fresco e dentes limpos, sem briga com a escova"
+          eyebrow="BocaHelp · higiene bucal 3 em 1 · cães e gatos"
+          intro="O cuidado com a boca pode ser simples. Dilua o BocaHelp na água do bebedouro para ajudar a reduzir o mau hálito e controlar a formação de tártaro todos os dias."
+          bullets={["Ajuda a reduzir o mau hálito", "Ajuda a controlar a formação de tártaro", "É só diluir na água"]}
+          gallery={<><MobileKitGallery shots={shots} /><DesktopKitGallery shots={shots} /></>}
+        />
+        <BocaSignsSection />
+        <BenefitsSection content={bocaBenefits} />
+        <div id="produtos" className="scroll-mt-20"><BocaFormulaSection /></div>
+        <BocaUsageSection />
+        <RoutineResultsSection content={{
+          before: pandoraAntes.url, after: pandoraDepois.url,
+          beforeAlt: "Dentes da Pandora antes do BocaHelp", afterAlt: "Dentes da Pandora depois do BocaHelp",
+          timeline: [
+            { badge: "Uso diário", label: "O hábito começa", text: "A higiene bucal entra na rotina junto com a água fresca do bebedouro." },
+            { badge: "Com continuidade", label: "Observe o hálito", text: "Acompanhe o cheiro da boca e mantenha o uso conforme as orientações do rótulo." },
+            { badge: "Cada pet é diferente", label: "O tempo varia", text: "A condição inicial da boca e a regularidade do cuidado influenciam o resultado. Os casos abaixo mostram experiências individuais." },
+            { badge: "Manutenção", label: "Cuidado que continua", text: "Mantenha a higiene diária e as avaliações veterinárias. Dor ou sangramento não devem esperar." },
+          ],
+        }} />
+        <div id="avaliacoes" className="scroll-mt-20">
+          <BeforeAfterSection onlyExtra resultStyle title="Veja os resultados" extraCases={[
+            { name: "Pandora", quote: "O tártaro diminuiu e os dentes clarearam.", before: pandoraAntes.url, after: pandoraDepois.url, fullImages: true, afterLabel: "30 DIAS", productPosition: "center", product: { name: "BocaHelp", image: bocaThumb.url }, productHeight: 68 },
+            { name: "Bob", quote: "A gengiva desinchou e os dentes ficaram brancos de novo.", before: bobAntes.url, after: bobDepois.url, fullImages: true, afterLabel: "90 DIAS", productPosition: "center", product: { name: "BocaHelp", image: bocaThumb.url }, productHeight: 68 },
+          ]} />
+        </div>
+        <GuaranteeSection productLabel="o BocaHelp" />
+        <FinalOffer
+          selected={selected}
+          onSelect={setSelected}
+          addonIds={addonIds}
+          onToggleAddon={toggleAddon}
+          unboxed
+          heading={<>Carinho de pertinho.<br />Sem aquele mau hálito.</>}
+          subheading="Dilua na água do bebedouro e deixe o cuidado com a boca acontecer todos os dias."
+        />
+        <FAQAccordion items={faqs} className="pb-28 lg:pb-16" />
+      </LandingLayout>
+    </OfferProvider>
   );
 }

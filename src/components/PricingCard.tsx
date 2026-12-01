@@ -102,7 +102,7 @@ export function PricingCard({
           <ProductVideoFeedback
             onBuy={onBuy}
             showDetails={showDetails}
-            variant={selected.id.startsWith("pata-") ? "pata" : selected.id.startsWith("bf-duo-") ? "bf-duo" : "default"}
+            variant={selected.id.startsWith("pata-") ? "pata" : selected.id.startsWith("boca-") ? "boca" : selected.id.startsWith("bf-duo-") ? "bf-duo" : "default"}
             kitCta={selected.id.startsWith("bf-") ? "QUERO MEU KIT BLACK FRIDAY" : undefined}
           />
         </div>

@@ -1,6 +1,7 @@
 # Roadmap
 - [x] Criar /boca com o visual das páginas /pata e /pele, conteúdo e mídia BocaHelp sem alterar as páginas de referência; conferida no celular e computador.
-- [ ] Configurar ofertas e checkout da /boca — aguardando kits, preços, parcelas, fretes e links do usuário.
+- [x] /boca com os mesmos kits da /pata: "3 potes" R$ 159,80 em 5x com frete grátis e "1 pote" R$ 79,90 + R$ 9,90 de frete; foto dos 3 potes composta com o recorte do frasco.
+- [ ] Oferta da /boca: usuário vai alterar os preços e enviar os links de checkout — hoje o botão rola até a oferta.
 - [x] /black-friday-duo: oitava foto do carrossel trocada pela nova arte "Fórmulas" (NutraHelp + PataHelp); /black-friday intacta.
 - [ ] Sinais da /pele e /pata: compactação revertida a pedido (26/11/2026); o usuário vai retocar isso depois.
 - [x] Corrigir Estopinha para PataHelp e alternar os resultados Black Friday em NutraHelp / PataHelp / BocaHelp, priorizando os casos mais evidentes.

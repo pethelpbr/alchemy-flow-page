@@ -12,6 +12,8 @@ import kitBf2 from "@/assets/kit-bf-2-sem-fundo-v2.png.asset.json";
 import pataLataImg from "@/assets/patahelp-lata.png.asset.json";
 import pataTrioKitImg from "@/assets/patahelp-trio.webp.asset.json";
 import kitBf3 from "@/assets/kit-bf-3-sem-fundo-v2.png.asset.json";
+import bocaTrioKitImg from "@/assets/boca-trio.png.asset.json";
+import bocaFrascoImg from "@/assets/bocahelp-cutout.png.asset.json";
 
 export type Variant = {
   id: string;
@@ -162,13 +164,31 @@ export function variantTotals(variant: Variant) {
   return { total, installmentValue };
 }
 
-/** Presentation-only comparisons for the PataHelp selector, based on the single-product offer. */
-export function pataSelectorPricing(variant: Variant, offers: Variant[]) {
-  const singlePata = offers.find((offer) => offer.id === "pata-1");
+/**
+ * Kits que têm foto, nome e ordem comerciais próprios (páginas /pata e /boca),
+ * em vez de seguirem a montagem padrão do NutraHelp.
+ */
+const OWN_KIT_PREFIXES = ["pata-", "boca-"];
+
+export function isOwnKit(id: string) {
+  return OWN_KIT_PREFIXES.some((prefix) => id.startsWith(prefix));
+}
+
+/** Kits exibidos na ordem comercial definida, sem reordenar pelo número de potes. */
+export function keepsCommercialOrder(variants: Variant[]) {
+  const first = variants[0];
+  return !!first && isOwnKit(first.id);
+}
+
+/** Presentation-only comparisons for the commercial kits, based on their single-pot offer. */
+export function kitSelectorPricing(variant: Variant, offers: Variant[]) {
+  const prefix = OWN_KIT_PREFIXES.find((p) => variant.id.startsWith(p));
+  if (!prefix) return null;
+  const single = offers.find((offer) => offer.id === `${prefix}1`);
   // O pote único não tem linha "por pote": mostra o preço com frete, como na /pele.
-  if (!singlePata || !variant.id.startsWith("pata-") || variant.units === 1) return null;
+  if (!single || variant.units === 1) return null;
   const total = variantTotals(variant).total;
-  const compareAt = singlePata.unitPrice * variant.units;
+  const compareAt = single.unitPrice * variant.units;
   return {
     perPot: total / variant.units,
     compareAt: compareAt > total ? compareAt : undefined,
@@ -222,6 +242,43 @@ export const pataVariants: [Variant, ...Variant[]] = [
     label: "1 pote",
     sublabel: "Balm 40 g",
     image: pataLataImg.url,
+    unitPrice: 79.9,
+    // Mesmo frete do pote único da /pele: soma ao preço total, como lá.
+    shipping: 9.9,
+    installments: 3,
+    installmentValue: 29.93,
+    freeShipping: false,
+    externalId: null,
+  },
+];
+
+/**
+ * Kits do BocaHelp (página /boca), espelhando a estrutura comercial da /pata:
+ * "3 potes" com frete grátis e "1 pote" com o mesmo frete do pote único da /pele.
+ * Sem link de checkout: o botão de compra rola até a oferta até os links serem enviados.
+ */
+export const bocaVariants: [Variant, ...Variant[]] = [
+  {
+    id: "boca-3",
+    units: 3,
+    label: "3 potes",
+    sublabel: "Compre 2, leve 3",
+    detail: "R$ 53,27 por pote",
+    tag: "Compre 2, leve 3",
+    image: bocaTrioKitImg.url,
+    unitPrice: 53.27,
+    total: 159.8,
+    perPot: 53.27,
+    installments: 5,
+    freeShipping: true,
+    externalId: null,
+  },
+  {
+    id: "boca-1",
+    units: 1,
+    label: "1 pote",
+    sublabel: "Frasco 250 ml",
+    image: bocaFrascoImg.url,
     unitPrice: 79.9,
     // Mesmo frete do pote único da /pele: soma ao preço total, como lá.
     shipping: 9.9,

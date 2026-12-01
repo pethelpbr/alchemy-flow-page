@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { brl, variantTotals, pataSelectorPricing, type Variant } from "@/lib/product";
+import { brl, keepsCommercialOrder, kitSelectorPricing, variantTotals, type Variant } from "@/lib/product";
 import { cn } from "@/lib/utils";
 import { useOffer } from "@/lib/offer-context";
 
@@ -11,7 +11,7 @@ export function ProductSelector({
   onSelect: (v: Variant) => void;
 }) {
   const { variants } = useOffer();
-  const orderedVariants = variants[0]?.id.startsWith("pata-")
+  const orderedVariants = keepsCommercialOrder(variants)
     ? [...variants]
     : [...variants].sort((a, b) => b.units - a.units);
 
@@ -27,11 +27,11 @@ export function ProductSelector({
         const hasFreeShipping = v.freeShipping ?? v.units > 1;
         const hasGift = v.id === "3-un-brinde" || !!v.tag;
         const displayedTotal = total + (v.shipping ?? 0);
-        const pataPricing = pataSelectorPricing(v, variants);
+        const kitPricing = kitSelectorPricing(v, variants);
         const label = v.label;
-        const detail = pataPricing ? `${brl(pataPricing.perPot)} por pote` : v.detail;
-        const savings = pataPricing?.savings ?? v.savings;
-        const compareAt = pataPricing?.compareAt ?? v.compareAt;
+        const detail = kitPricing ? `${brl(kitPricing.perPot)} por pote` : v.detail;
+        const savings = kitPricing?.savings ?? v.savings;
+        const compareAt = kitPricing?.compareAt ?? v.compareAt;
         return (
           <button
             type="button"
