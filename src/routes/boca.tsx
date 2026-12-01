@@ -13,6 +13,7 @@ import { VeterinaryAuthoritySection } from "@/components/VeterinaryAuthoritySect
 import { GuaranteeSection } from "@/components/GuaranteeSection";
 import { ReviewsCarousel } from "@/components/ReviewsCarousel";
 import { FinalOffer } from "@/components/FinalOffer";
+import { TrustBadgesStrip } from "@/components/TrustBadgesStrip";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { useCart } from "@/lib/use-cart";
 import { kitFromVariant, trackViewContent } from "@/lib/tracking";
@@ -132,6 +133,7 @@ function BocaPage() {
           heading={<>Carinho de pertinho.<br />Sem aquele mau hálito.</>}
           subheading="Dilua na água do bebedouro e deixe o cuidado com a boca acontecer todos os dias."
         />
+        <TrustBadgesStrip />
         <FAQAccordion items={faqs} className="pb-28 lg:pb-16" />
       </LandingLayout>
     </OfferProvider>
