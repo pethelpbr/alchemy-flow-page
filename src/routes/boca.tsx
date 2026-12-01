@@ -15,7 +15,7 @@ import { FinalOffer } from "@/components/FinalOffer";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { useCart } from "@/lib/use-cart";
 import { kitFromVariant, trackViewContent } from "@/lib/tracking";
-import { bocaVariants } from "@/lib/product";
+import { bocaVariants, bocaAddonCatalog } from "@/lib/product";
 import { OfferProvider, type Offer } from "@/lib/offer-context";
 import { BocaSignsSection, BocaFormulaSection, BocaUsageSection, bocaBenefits } from "@/components/BocaSections";
 import bocaFoto from "@/assets/bocahelp-foto.png.asset.json";
@@ -47,7 +47,9 @@ export const Route = createFileRoute("/boca")({
 // Mesma estrutura comercial da /pata: "3 potes" com frete grátis e "1 pote" com frete.
 const offer: Offer = {
   variants: bocaVariants,
-  showAddons: false,
+  showAddons: true,
+  addons: bocaAddonCatalog,
+  addonNameSizeClass: "lg:text-[14px]",
   buyLabel: "Quero meu BocaHelp",
 };
 
@@ -71,7 +73,7 @@ const faqs = [
 ];
 
 function BocaPage() {
-  const cart = useCart(bocaVariants, []);
+  const cart = useCart(bocaVariants, bocaAddonCatalog);
   const { selected, setSelected, checkout, addonIds, toggleAddon } = cart;
 
   const viewed = useRef(false);
