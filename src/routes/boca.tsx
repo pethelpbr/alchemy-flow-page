@@ -11,6 +11,7 @@ import { BeforeAfterSection } from "@/components/BeforeAfterSection";
 import { StatsBanner } from "@/components/StatsBanner";
 import { VeterinaryAuthoritySection } from "@/components/VeterinaryAuthoritySection";
 import { GuaranteeSection } from "@/components/GuaranteeSection";
+import { ReviewsCarousel } from "@/components/ReviewsCarousel";
 import { FinalOffer } from "@/components/FinalOffer";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { useCart } from "@/lib/use-cart";
@@ -112,7 +113,7 @@ function BocaPage() {
             { badge: "Manutenção", label: "Cuidado que continua", text: "Mantenha a higiene diária e as avaliações veterinárias. Dor ou sangramento não devem esperar." },
           ],
         }} />
-        <div id="avaliacoes" className="scroll-mt-20">
+        <div>
           <BeforeAfterSection onlyExtra resultStyle title="Veja os resultados" extraCases={[
             { name: "Pandora", quote: "O tártaro diminuiu e os dentes clarearam.", before: pandoraAntes.url, after: pandoraDepois.url, fullImages: true, afterLabel: "30 DIAS", productPosition: "center", product: { name: "BocaHelp", image: bocaThumb.url }, productHeight: 68 },
             { name: "Bob", quote: "A gengiva desinchou e os dentes ficaram brancos de novo.", before: bobAntes.url, after: bobDepois.url, fullImages: true, afterLabel: "90 DIAS", productPosition: "center", product: { name: "BocaHelp", image: bocaThumb.url }, productHeight: 68 },
@@ -121,6 +122,7 @@ function BocaPage() {
         <StatsBanner />
         <VeterinaryAuthoritySection />
         <GuaranteeSection productLabel="o BocaHelp" />
+        <ReviewsCarousel />
         <FinalOffer
           selected={selected}
           onSelect={setSelected}
