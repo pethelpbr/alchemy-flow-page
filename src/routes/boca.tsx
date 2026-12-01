@@ -8,6 +8,8 @@ import { DesktopKitGallery } from "@/components/DesktopKitGallery";
 import { BenefitsSection } from "@/components/BenefitsSection";
 import { RoutineResultsSection } from "@/components/RoutineResultsSection";
 import { BeforeAfterSection } from "@/components/BeforeAfterSection";
+import { StatsBanner } from "@/components/StatsBanner";
+import { VeterinaryAuthoritySection } from "@/components/VeterinaryAuthoritySection";
 import { GuaranteeSection } from "@/components/GuaranteeSection";
 import { FinalOffer } from "@/components/FinalOffer";
 import { FAQAccordion } from "@/components/FAQAccordion";
@@ -114,6 +116,8 @@ function BocaPage() {
             { name: "Bob", quote: "A gengiva desinchou e os dentes ficaram brancos de novo.", before: bobAntes.url, after: bobDepois.url, fullImages: true, afterLabel: "90 DIAS", productPosition: "center", product: { name: "BocaHelp", image: bocaThumb.url }, productHeight: 68 },
           ]} />
         </div>
+        <StatsBanner />
+        <VeterinaryAuthoritySection />
         <GuaranteeSection productLabel="o BocaHelp" />
         <FinalOffer
           selected={selected}
