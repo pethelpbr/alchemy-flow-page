@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlackFridayRouteImport } from './routes/black-friday'
 import { Route as BlackFridayDuoRouteImport } from './routes/black-friday-duo'
+import { Route as BocaRouteImport } from './routes/boca'
 import { Route as BuscaRouteImport } from './routes/busca'
 import { Route as PataRouteImport } from './routes/pata'
 import { Route as PeleRouteImport } from './routes/pele'
@@ -30,6 +31,11 @@ const BlackFridayRoute = BlackFridayRouteImport.update({
 const BlackFridayDuoRoute = BlackFridayDuoRouteImport.update({
   id: '/black-friday-duo',
   path: '/black-friday-duo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BocaRoute = BocaRouteImport.update({
+  id: '/boca',
+  path: '/boca',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuscaRoute = BuscaRouteImport.update({
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/black-friday': typeof BlackFridayRoute
   '/black-friday-duo': typeof BlackFridayDuoRoute
+  '/boca': typeof BocaRoute
   '/busca': typeof BuscaRoute
   '/pata': typeof PataRoute
   '/pele': typeof PeleRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/black-friday': typeof BlackFridayRoute
   '/black-friday-duo': typeof BlackFridayDuoRoute
+  '/boca': typeof BocaRoute
   '/busca': typeof BuscaRoute
   '/pata': typeof PataRoute
   '/pele': typeof PeleRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/black-friday': typeof BlackFridayRoute
   '/black-friday-duo': typeof BlackFridayDuoRoute
+  '/boca': typeof BocaRoute
   '/busca': typeof BuscaRoute
   '/pata': typeof PataRoute
   '/pele': typeof PeleRoute
@@ -87,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/black-friday'
     | '/black-friday-duo'
+    | '/boca'
     | '/busca'
     | '/pata'
     | '/pele'
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/black-friday'
     | '/black-friday-duo'
+    | '/boca'
     | '/busca'
     | '/pata'
     | '/pele'
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/black-friday'
     | '/black-friday-duo'
+    | '/boca'
     | '/busca'
     | '/pata'
     | '/pele'
@@ -115,6 +127,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BlackFridayRoute: typeof BlackFridayRoute
   BlackFridayDuoRoute: typeof BlackFridayDuoRoute
+  BocaRoute: typeof BocaRoute
   BuscaRoute: typeof BuscaRoute
   PataRoute: typeof PataRoute
   PeleRoute: typeof PeleRoute
@@ -142,6 +155,13 @@ declare module '@tanstack/react-router' {
       path: '/black-friday-duo'
       fullPath: '/black-friday-duo'
       preLoaderRoute: typeof BlackFridayDuoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/boca': {
+      id: '/boca'
+      path: '/boca'
+      fullPath: '/boca'
+      preLoaderRoute: typeof BocaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/busca': {
@@ -179,6 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BlackFridayRoute: BlackFridayRoute,
   BlackFridayDuoRoute: BlackFridayDuoRoute,
+  BocaRoute: BocaRoute,
   BuscaRoute: BuscaRoute,
   PataRoute: PataRoute,
   PeleRoute: PeleRoute,

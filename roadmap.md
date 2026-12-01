@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Criar /boca com o visual das páginas /pata e /pele, conteúdo e mídia BocaHelp sem alterar as páginas de referência; conferida no celular e computador.
+- [ ] Configurar ofertas e checkout da /boca — aguardando kits, preços, parcelas, fretes e links do usuário.
 - [x] /black-friday-duo: oitava foto do carrossel trocada pela nova arte "Fórmulas" (NutraHelp + PataHelp); /black-friday intacta.
 - [ ] Sinais da /pele e /pata: compactação revertida a pedido (26/11/2026); o usuário vai retocar isso depois.
 - [x] Corrigir Estopinha para PataHelp e alternar os resultados Black Friday em NutraHelp / PataHelp / BocaHelp, priorizando os casos mais evidentes.

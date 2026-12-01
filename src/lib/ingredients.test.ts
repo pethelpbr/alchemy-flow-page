@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { ingredientsDialogTitle, ingredientsProducts } from "./ingredients";
 
 describe("modal de ingredientes da página /pata", () => {
+  it("mostra somente a composição do BocaHelp na /boca", () => {
+    expect(ingredientsProducts("boca")).toEqual(["boca"]);
+  });
   it("mostra só o bloco do PataHelp", () => {
     expect(ingredientsProducts("pata")).toEqual(["pata"]);
   });

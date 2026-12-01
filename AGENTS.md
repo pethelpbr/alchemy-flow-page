@@ -26,7 +26,7 @@
 - Mobile product gallery navigation uses a native scroll-snap track with a next-slide preview; calculate selection from slide offsets so spacing cannot desynchronize the active image. Temporarily suspend snapping during touch scrolling and animate the final alignment after release to avoid an abrupt native snap.
 - Black Friday uses separate desktop and mobile galleries keyed by the selected kit, sharing a shot list with the selected kit first and common images afterward; this resets selection on kit changes without altering the skin page.
 
-- Each pain-point landing page (/pele, /mobilidade, /intestino) is its own route wrapped in `LandingLayout` (shared Header, Footer, sticky mobile buy bar) with `useCart` and `scrollToOffer`; keeps every page on the same purchase base.
+- Each product landing is its own route wrapped in `LandingLayout`; use the shared hero, product-specific media and ingredient variant to preserve the design without changing sibling pages. Configured offers use `useCart`; pages awaiting commercial terms use an explicit contact panel and mobile action instead of fabricated prices or another product's checkout.
 
 - The root viewport meta keeps `viewport-fit=cover` and the sticky mobile buy bar has no bottom safe-area padding, so the bar reaches the physical bottom of the screen instead of leaving an empty band; the yellow top strip carries the matching top safe-area padding because with cover the document extends under the status bar.
 - BeforeAfterSection accepts page-specific cases via `extraCases` (array, shown before the shared defaults) with optional full photos in equal square halves, an after label and product overlay position; keep default cases unchanged for other pages.

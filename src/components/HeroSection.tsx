@@ -25,6 +25,7 @@ export function HeroSection({
   bullets = heroBullets,
   gallery,
   showDetails = true,
+  purchaseContent,
 }: {
   title?: string;
   eyebrow?: string;
@@ -32,11 +33,12 @@ export function HeroSection({
   bullets?: string[];
   gallery?: React.ReactNode;
   showDetails?: boolean;
-  selected: Variant;
-  onSelect: (v: Variant) => void;
-  onBuy: () => void;
-  addonIds: string[];
-  onToggleAddon: (id: string) => void;
+  purchaseContent?: React.ReactNode;
+  selected?: Variant;
+  onSelect?: (v: Variant) => void;
+  onBuy?: () => void;
+  addonIds?: string[];
+  onToggleAddon?: (id: string) => void;
 }) {
   const sectionRef = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
@@ -78,7 +80,9 @@ export function HeroSection({
             ))}
           </ul>
           <div className="mt-8">
-            <PricingCard selected={selected} onSelect={onSelect} onBuy={onBuy} addonIds={addonIds} onToggleAddon={onToggleAddon} showDetails={showDetails} />
+            {purchaseContent ?? (selected && onSelect && onBuy && onToggleAddon && (
+              <PricingCard selected={selected} onSelect={onSelect} onBuy={onBuy} addonIds={addonIds ?? []} onToggleAddon={onToggleAddon} showDetails={showDetails} />
+            ))}
           </div>
         </motion.div>
       </div>

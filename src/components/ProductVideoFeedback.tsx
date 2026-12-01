@@ -152,6 +152,12 @@ const pataDetails = [
   },
 ];
 
+const bocaDetails = [
+  { title: "O que é o BocaHelp?", content: "Uma solução para higiene bucal de cães e gatos em frasco de 250 ml. Ajuda a reduzir o mau hálito e a controlar a formação de tártaro, com clorexidina, extrato de menta e aloe vera." },
+  { title: "Para quem é?", content: "Para cães e gatos que precisam de cuidado diário com o hálito e os dentes. Se houver dor, sangramento ou dificuldade para comer, procure o médico veterinário." },
+  { title: "Como usar", content: "Dilua 10 ml de BocaHelp em cada litro de água do bebedouro. Para 500 ml de água, use 5 ml. Mantenha o bebedouro limpo e siga as orientações do rótulo." },
+];
+
 function Thumbnails({ className, items, onSelect, paused = false, store = false, horizontal = false }: { className?: string; items: Feedback[]; onSelect: (f: Feedback) => void; paused?: boolean; store?: boolean; horizontal?: boolean }) {
   const trackRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -327,8 +333,8 @@ function DialogVideo({ src, poster }: { src: string; poster: string }) {
 export function ProductVideoFeedback({ onBuy, showDetails = true, kitCta, storeLayout = false, variant = "default" }: { onBuy: () => void; showDetails?: boolean; kitCta?: string | undefined; storeLayout?: boolean; variant?: IngredientsVariant }) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   // Black Friday (kitCta definido) mantém os três relatos originais; /pele ganha o da Amora; /pata troca o segundo vídeo.
-  const items = kitCta ? feedbacks : variant === "pata" ? pataFeedbacks : peleFeedbacks;
-  const detailItems = variant === "pata" ? pataDetails : details;
+  const items = kitCta ? feedbacks : variant === "boca" ? feedbacks.slice(2) : variant === "pata" ? pataFeedbacks : peleFeedbacks;
+  const detailItems = variant === "boca" ? bocaDetails : variant === "pata" ? pataDetails : details;
   const contentRef = useRef<HTMLDivElement>(null);
   const goingToKits = useRef(false);
   const pauseVideos = () => contentRef.current?.querySelectorAll("video").forEach((v) => v.pause());
@@ -370,7 +376,7 @@ export function ProductVideoFeedback({ onBuy, showDetails = true, kitCta, storeL
     <div>
       <div>
         {!storeLayout && <h3 className="text-base font-semibold text-ink">Tutores que já passaram por isso</h3>}
-        <Thumbnails items={items} store={storeLayout} horizontal={variant === "pata" && !kitCta && !storeLayout} className={storeLayout ? "" : "mt-2 grid-cols-3"} onSelect={selectFeedback} paused={selectedVideo !== null} />
+        <Thumbnails items={items} store={storeLayout} horizontal={variant === "pata" && !kitCta && !storeLayout} className={storeLayout ? "" : variant === "boca" ? "mt-2 max-w-[240px] grid-cols-1" : "mt-2 grid-cols-3"} onSelect={selectFeedback} paused={selectedVideo !== null} />
         {!storeLayout && <IngredientsButton variant={variant} />}
       </div>
       {showDetails && (
@@ -402,9 +408,9 @@ export function ProductVideoFeedback({ onBuy, showDetails = true, kitCta, storeL
                     <VideoTags problem={selectedVideo.problem} className="md:inset-1.5" />
                   </>
                 )}
-                <Button type="button" variant="ghost" aria-label="Relato anterior" onClick={showPrevious} className="absolute left-3 top-1/2 z-20 h-10 w-10 -translate-y-1/2 rounded-full border border-transparent bg-card/90 p-0 text-ink shadow-card transition-colors hover:border-primary"><ChevronLeft className="h-5 w-5" /></Button>
+                {items.length > 1 && <Button type="button" variant="ghost" aria-label="Relato anterior" onClick={showPrevious} className="absolute left-3 top-1/2 z-20 h-10 w-10 -translate-y-1/2 rounded-full border border-transparent bg-card/90 p-0 text-ink shadow-card transition-colors hover:border-primary"><ChevronLeft className="h-5 w-5" /></Button>}
                 {!selectedVideo.video && <span className="pointer-events-none absolute left-1/2 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-ink/85 text-primary-foreground shadow-card"><Play className="ml-0.5 h-5 w-5 fill-current" /></span>}
-                <Button type="button" variant="ghost" aria-label="Próximo relato" onClick={showNext} className="absolute right-3 top-1/2 z-20 h-10 w-10 -translate-y-1/2 rounded-full border border-transparent bg-card/90 p-0 text-ink shadow-card transition-colors hover:border-primary"><ChevronRight className="h-5 w-5" /></Button>
+                {items.length > 1 && <Button type="button" variant="ghost" aria-label="Próximo relato" onClick={showNext} className="absolute right-3 top-1/2 z-20 h-10 w-10 -translate-y-1/2 rounded-full border border-transparent bg-card/90 p-0 text-ink shadow-card transition-colors hover:border-primary"><ChevronRight className="h-5 w-5" /></Button>}
                 <button type="button" onClick={kitCta ? goToKits : () => { closeDialog(); onBuy(); }} className="absolute bottom-4 right-4 z-30 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-[0_6px_18px_rgba(0,0,0,0.35)] transition-transform hover:scale-[1.03] active:scale-95">Comprar agora</button>
               </div>
             </>

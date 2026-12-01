@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 const items = [
   { name: "NutraHelp", desc: "Pele, pelos, coceira e imunidade", to: "/pele", tags: "nutrahelp coceira pele pelo queda dermatite alergia" },
   { name: "PataHelp", desc: "Patinhas ressecadas e lambedura", to: "/black-friday", tags: "patahelp pata patas ressecada lambe focinho coxim" },
-  { name: "BocaHelp", desc: "Mau hálito e tártaro", to: "/black-friday", tags: "bocahelp boca halito hálito tartaro tártaro dente gengiva" },
+  { name: "BocaHelp", desc: "Mau hálito e tártaro", to: "/boca", tags: "bocahelp boca halito hálito tartaro tártaro dente gengiva" },
 ] as const;
 
 export const Route = createFileRoute("/busca")({
