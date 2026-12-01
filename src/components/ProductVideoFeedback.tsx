@@ -376,7 +376,7 @@ export function ProductVideoFeedback({ onBuy, showDetails = true, kitCta, storeL
     <div>
       <div>
         {!storeLayout && <h3 className="text-base font-semibold text-ink">Tutores que já passaram por isso</h3>}
-        <Thumbnails items={items} store={storeLayout} horizontal={variant === "pata" && !kitCta && !storeLayout} className={storeLayout ? "" : variant === "boca" ? "mt-2 max-w-[240px] grid-cols-1" : "mt-2 grid-cols-3"} onSelect={selectFeedback} paused={selectedVideo !== null} />
+        <Thumbnails items={items} store={storeLayout} horizontal={variant === "pata" && !kitCta && !storeLayout} className={storeLayout ? "" : "mt-2 grid-cols-3"} onSelect={selectFeedback} paused={selectedVideo !== null} />
         {!storeLayout && <IngredientsButton variant={variant} />}
       </div>
       {showDetails && (
