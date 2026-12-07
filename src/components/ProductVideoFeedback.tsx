@@ -59,6 +59,14 @@ export const pataFeedbacks: Feedback[] = [
   { caption: "Antes e depois", problem: "Ressecamento", image: pataRessecamentoCover.url, video: pataRessecamentoVideo.url },
 ];
 
+// Black Friday Duo: queda de pelos, dermatite, dermatite (Mike, da /pele) e feridas (da /pata).
+const bfDuoFeedbacks: Feedback[] = [
+  feedbacks[0]!,
+  feedbacks[1]!,
+  { image: mikeCover.url, name: "Mike", caption: "Antes e depois", problem: "Dermatite", video: mikeVideo.url },
+  { caption: "Antes e depois", problem: "Feridas", image: pataDepo2Cover.url, video: pataDepo2Video.url },
+];
+
 function VideoTags({ problem, className }: { problem: string; className?: string }) {
   return (
     <span className={cn("pointer-events-none absolute inset-0", className)}>
@@ -333,7 +341,7 @@ function DialogVideo({ src, poster }: { src: string; poster: string }) {
 export function ProductVideoFeedback({ onBuy, showDetails = true, kitCta, storeLayout = false, variant = "default" }: { onBuy: () => void; showDetails?: boolean; kitCta?: string | undefined; storeLayout?: boolean; variant?: IngredientsVariant }) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   // Black Friday (kitCta definido) mantém os três relatos originais; /pele ganha o da Amora; /pata troca o segundo vídeo.
-  const items = kitCta ? feedbacks : variant === "boca" ? feedbacks.slice(2) : variant === "pata" ? pataFeedbacks : peleFeedbacks;
+  const items = variant === "bf-duo" ? bfDuoFeedbacks : kitCta ? feedbacks : variant === "boca" ? feedbacks.slice(2) : variant === "pata" ? pataFeedbacks : peleFeedbacks;
   const detailItems = variant === "boca" ? bocaDetails : variant === "pata" ? pataDetails : details;
   const contentRef = useRef<HTMLDivElement>(null);
   const goingToKits = useRef(false);
