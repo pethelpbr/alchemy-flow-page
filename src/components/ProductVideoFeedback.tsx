@@ -63,7 +63,7 @@ export const pataFeedbacks: Feedback[] = [
 const bfDuoFeedbacks: Feedback[] = [
   feedbacks[0]!,
   feedbacks[1]!,
-  { image: mikeCover.url, name: "Mike", caption: "Antes e depois", problem: "Dermatite", video: mikeVideo.url },
+  { image: mikeCover.url, name: "Mike", caption: "Antes e depois", problem: "Alergias", video: mikeVideo.url },
   { caption: "Antes e depois", problem: "Feridas", image: pataDepo2Cover.url, video: pataDepo2Video.url },
 ];
 
