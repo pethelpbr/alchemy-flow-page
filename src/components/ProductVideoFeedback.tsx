@@ -67,12 +67,12 @@ const bfDuoFeedbacks: Feedback[] = [
   { caption: "Antes e depois", problem: "Feridas", image: pataDepo2Cover.url, video: pataDepo2Video.url },
 ];
 
-function VideoTags({ problem, className, singleLine = false }: { problem: string; className?: string; singleLine?: boolean }) {
+function VideoTags({ problem, className }: { problem: string; className?: string }) {
   return (
     <span className={cn("pointer-events-none absolute inset-0", className)}>
-      <span className={cn("absolute left-1.5 top-1.5 inline-flex max-w-[calc(100%-0.75rem)] items-center rounded-[10px] bg-card py-1.5 text-[10px] font-semibold leading-none text-ink shadow-card", singleLine ? "gap-1 pl-1.5 pr-2 md:text-[10.5px]" : "gap-1.5 pl-2 pr-2.5 md:text-[13px]")}>
+      <span className="absolute left-1.5 top-1.5 inline-flex max-w-[calc(100%-0.75rem)] items-center gap-1.5 rounded-[10px] bg-card py-1.5 pl-2 pr-2.5 text-[10px] font-semibold leading-none text-ink shadow-card md:text-[13px]">
         <span className="h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden />
-        <span className={cn("leading-tight", singleLine ? "whitespace-nowrap" : "whitespace-normal")}>{problem}</span>
+        <span className="whitespace-normal leading-tight">{problem}</span>
       </span>
     </span>
   );
@@ -166,7 +166,7 @@ const bocaDetails = [
   { title: "Como usar", content: "Dilua 10 ml de BocaHelp em cada litro de água do bebedouro. Para 500 ml de água, use 5 ml. Mantenha o bebedouro limpo e siga as orientações do rótulo." },
 ];
 
-function Thumbnails({ className, items, onSelect, paused = false, store = false, horizontal = false, singleLineTag = false }: { className?: string; items: Feedback[]; onSelect: (f: Feedback) => void; paused?: boolean; store?: boolean; horizontal?: boolean; singleLineTag?: boolean }) {
+function Thumbnails({ className, items, onSelect, paused = false, store = false, horizontal = false, wideHorizontal = false }: { className?: string; items: Feedback[]; onSelect: (f: Feedback) => void; paused?: boolean; store?: boolean; horizontal?: boolean; wideHorizontal?: boolean }) {
   const trackRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     trackRef.current?.querySelectorAll("video").forEach((v) => { if (paused) v.pause(); else { v.muted = true; void v.play().catch(() => {}); } });
@@ -194,7 +194,7 @@ function Thumbnails({ className, items, onSelect, paused = false, store = false,
     <>
     <div ref={trackRef} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onClickCapture={(e) => { if (drag.current.moved) { e.preventDefault(); e.stopPropagation(); drag.current.moved = false; } }} className={cn("-mx-4 flex gap-2.5 overflow-x-auto scroll-smooth px-4 pb-1 [touch-action:pan-x_pan-y] [overscroll-behavior-x:contain] [-webkit-overflow-scrolling:touch] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", horizontal ? "cursor-grab scroll-auto active:cursor-grabbing md:mx-0 md:px-0 md:pb-0" : store ? "md:mx-0 md:justify-center md:overflow-visible md:px-0 md:pb-0" : "md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0", className)}>
       {items.map((feedback, index) => (
-        <div key={feedback.name ?? `${feedback.problem}-${index}`} data-slide className={horizontal ? "w-[62%] shrink-0 md:w-[27%]" : store ? "w-[46%] shrink-0 sm:w-[30%] md:w-[22%] lg:w-[17%]" : "w-[62%] shrink-0 md:w-auto md:shrink"}>
+        <div key={feedback.name ?? `${feedback.problem}-${index}`} data-slide className={horizontal ? (wideHorizontal ? "w-[62%] shrink-0 md:w-[35%]" : "w-[62%] shrink-0 md:w-[27%]") : store ? "w-[46%] shrink-0 sm:w-[30%] md:w-[22%] lg:w-[17%]" : "w-[62%] shrink-0 md:w-auto md:shrink"}>
           <Button type="button" variant="ghost" aria-label={`Assistir ao relato ${feedbackLabel(feedback)}`} onClick={() => onSelect(feedback)} className="group relative block h-auto w-full overflow-hidden rounded-xl p-0 shadow-none">
             {feedback.video ? (
               <video src={feedback.video} poster={feedback.image} autoPlay muted loop playsInline preload="metadata" aria-label={`Relato ${feedbackLabel(feedback)}`} className={cn("w-full object-cover", store ? "aspect-[3/5]" : "aspect-[9/14]")} />
@@ -202,7 +202,7 @@ function Thumbnails({ className, items, onSelect, paused = false, store = false,
               <img src={feedback.image} alt={`Relato ${feedbackLabel(feedback)}`} loading="lazy" draggable={false} className={cn("w-full object-cover", store ? "aspect-[3/5]" : "aspect-[9/14]")} />
             )}
             <span className="absolute inset-0 rounded-xl border border-transparent bg-ink/15 transition-colors group-hover:border-primary" />
-            <VideoTags problem={feedback.problem} singleLine={singleLineTag} />
+            <VideoTags problem={feedback.problem} />
             <span className="absolute left-1/2 top-1/2 grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-card/70 bg-card/80 text-primary shadow-card backdrop-blur-sm"><Play className="ml-0.5 h-4 w-4 fill-current" /></span>
           </Button>
         </div>
@@ -384,7 +384,7 @@ export function ProductVideoFeedback({ onBuy, showDetails = true, kitCta, storeL
     <div>
       <div>
         {!storeLayout && <h3 className="text-base font-semibold text-ink">Tutores que já passaram por isso</h3>}
-        <Thumbnails items={items} store={storeLayout} horizontal={(variant === "pata" || variant === "bf-duo") && !storeLayout} singleLineTag={variant === "bf-duo"} className={storeLayout ? "" : "mt-2 grid-cols-3"} onSelect={selectFeedback} paused={selectedVideo !== null} />
+        <Thumbnails items={items} store={storeLayout} horizontal={(variant === "pata" || variant === "bf-duo") && !storeLayout} wideHorizontal={variant === "bf-duo"} className={storeLayout ? "" : "mt-2 grid-cols-3"} onSelect={selectFeedback} paused={selectedVideo !== null} />
         {!storeLayout && <IngredientsButton variant={variant} />}
       </div>
       {showDetails && (
